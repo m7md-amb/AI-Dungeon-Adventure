@@ -13,6 +13,10 @@ ENV/
 .env
 .env.*
 *.local
+.streamlit/secrets.toml
+
+# Local runtime data
+chroma_db/
 
 # Build and packaging artifacts
 build/

@@ -1,5 +1,4 @@
-from helper import run_action
-from typing import Dict, List
+from typing import Dict
 
 
 # Implement basic movement logic for the player.
@@ -49,11 +48,15 @@ class Player:
     def interact(self, npc, game_state):
         """Get AI-generated dialogue with NPCs"""
         prompt = f"You talk to {npc.name}. What do they say?"
+        from helper import run_action
+
         dialogue = run_action(prompt, [], game_state)
         return dialogue
 
     def examine(self, item, game_state):
         """Get AI-generated item description"""
         prompt = f"You examine the {item.name} closely. What do you discover?"
+        from helper import run_action
+
         description = run_action(prompt, [], game_state)
         return description

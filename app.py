@@ -91,7 +91,7 @@ if "world_generated" not in st.session_state:
         col_btn, col_hint = st.columns([1, 2])
         with col_btn:
             generate_clicked = st.button(
-                "Generate World & Start", type="primary", width="stretch"
+                "Generate World & Start", type="primary", use_container_width=True
             )
         with col_hint:
             st.info(
@@ -167,13 +167,13 @@ with col_chat:
         st.caption("Combat actions:")
         c1, c2, c3 = st.columns(3)
         with c1:
-            if st.button("Attack", type="primary", width="stretch"):
+            if st.button("Attack", type="primary", use_container_width=True):
                 combat_action = "attack"
         with c2:
-            if st.button("Defend", width="stretch"):
+            if st.button("Defend", use_container_width=True):
                 combat_action = "defend"
         with c3:
-            if st.button("Flee", width="stretch"):
+            if st.button("Flee", use_container_width=True):
                 combat_action = "flee"
 
     # Chat input
@@ -228,19 +228,19 @@ with col_status:
             top_col = st.columns([1, 1, 1])
             mid_col = st.columns([1, 1, 1])
             with top_col[1]:
-                if st.button("N", width="stretch", disabled=movement_disabled):
+                if st.button("N", use_container_width=True, disabled=movement_disabled):
                     st.session_state.queued_input = "move north"
                     st.rerun()
             with mid_col[0]:
-                if st.button("W", width="stretch", disabled=movement_disabled):
+                if st.button("W", use_container_width=True, disabled=movement_disabled):
                     st.session_state.queued_input = "move west"
                     st.rerun()
             with mid_col[1]:
-                if st.button("S", width="stretch", disabled=movement_disabled):
+                if st.button("S", use_container_width=True, disabled=movement_disabled):
                     st.session_state.queued_input = "move south"
                     st.rerun()
             with mid_col[2]:
-                if st.button("E", width="stretch", disabled=movement_disabled):
+                if st.button("E", use_container_width=True, disabled=movement_disabled):
                     st.session_state.queued_input = "move east"
                     st.rerun()
 
@@ -306,7 +306,7 @@ with col_status:
         if inventory:
             st.dataframe(
                 {"Item": list(inventory.keys()), "Quantity": list(inventory.values())},
-                width="stretch",
+                use_container_width=True,
                 hide_index=True,
             )
         else:
@@ -316,11 +316,11 @@ with col_status:
 
     col_clear, col_new, col_restart = st.columns(3)
     with col_clear:
-        if st.button("Clear Chat", type="secondary", width="stretch"):
+        if st.button("Clear Chat", type="secondary", use_container_width=True):
             st.session_state.history = []
             st.rerun()
     with col_new:
-        if st.button("New World", type="secondary", width="stretch"):
+        if st.button("New World", type="secondary", use_container_width=True):
             for key in [
                 "world_generated",
                 "session_id",
@@ -331,7 +331,7 @@ with col_status:
                 st.session_state.pop(key, None)
             st.rerun()
     with col_restart:
-        if is_dead and st.button("Restart", type="primary", width="stretch"):
+        if is_dead and st.button("Restart", type="primary", use_container_width=True):
             for key in [
                 "world_generated",
                 "session_id",

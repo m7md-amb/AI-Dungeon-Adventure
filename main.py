@@ -1,9 +1,5 @@
 from game.dungeon import Dungeon
 from game.player import Player
-from game.npc import NPC
-from game.combat import combat, adjust_difficulty
-from game.items import Item, use_item
-from assets.ascii_art import display_dungeon
 from helper import get_game_state
 
 import logging
@@ -32,4 +28,5 @@ def main():
 
 
 if __name__ == "__main__":
-    print("Run 'streamlit run app.py' to start the game.")
+    main()
+    print("Game state initialized. Run 'streamlit run app.py' to start the UI.")

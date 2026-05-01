@@ -1,5 +1,4 @@
 import random
-from helper import run_action
 
 
 class Dungeon:
@@ -110,5 +109,6 @@ class Dungeon:
     def get_room_description(self, room_name, game_state):
         """Get AI-generated room description based on game state"""
         prompt = f"Describe the {room_name} of the dungeon in the kingdom of {game_state['kingdom']}"
-        # Use helper.run_action() to get AI description
+        from helper import run_action
+
         return run_action(prompt, [], game_state)
